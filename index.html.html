@@ -1,0 +1,1423 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="HiLynq provides trusted personal assistant services for hospital support, railway and airport assistance, government documentation, and everyday errands in Delhi, Noida and Gurugram." />
+  <title>HiLynq | Personal Assistant Services</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+    :root {
+      --primary: #0d63f5;
+      --primary-dark: #0b49cf;
+      --accent: #1976f3;
+      --ink: #15233a;
+      --muted: #58677c;
+      --bg: #f5f8ff;
+      --card: #ffffff;
+      --line: #e7edf8;
+      --shadow: 0 18px 44px rgba(19, 40, 76, 0.12);
+      --soft-shadow: 0 12px 28px rgba(40, 61, 99, 0.08);
+      --radius: 22px;
+      --hero-bg: #E8F1FF;
+      --white-soft: #f8fbff;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Inter", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: #fff;
+      color: var(--ink);
+      line-height: 1.6;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1280px, 92%);
+      margin: 0 auto;
+    }
+
+    .section {
+      padding: 92px 0;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(231, 237, 248, 0.8);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 110px;
+      gap: 20px;
+    }
+
+    .brand {
+      font-size: clamp(2.7rem, 3.15vw, 4.65rem);
+      font-weight: 900;
+      letter-spacing: -0.07em;
+      color: var(--ink);
+      line-height: 1;
+    }
+
+    .brand span {
+      color: var(--primary);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 46px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #3d4d68;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .nav-cta {
+      background: linear-gradient(135deg, #0b63f5, #287ef7);
+      color: #fff;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-weight: 800;
+      box-shadow: 0 12px 26px rgba(13, 99, 245, 0.25);
+      transition: 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-cta:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 28px rgba(13, 99, 245, 0.3);
+    }
+
+    .hero {
+      background: var(--hero-bg);
+      padding: 0 0 36px;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      align-items: center;
+      gap: 40px;
+      min-height: 860px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 23px;
+      border-radius: 999px;
+      border: 1px solid rgba(13, 99, 245, 0.3);
+      background: #fff;
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: 0.02em;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.25);
+    }
+
+    .eyebrow .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--primary);
+      display: inline-block;
+    }
+
+    .hero-copy {
+      padding-left: 4px;
+    }
+
+    h1 {
+      margin: 22px 0 18px;
+      font-size: clamp(3.15rem, 4.25vw, 5rem);
+      line-height: 1;
+      letter-spacing: -0.07em;
+      font-weight: 900;
+      max-width: 700px;
+      color: #0d1628;
+    }
+
+    h1 span {
+      color: var(--primary);
+      display: block;
+    }
+
+    .lead {
+      font-size: 1.18rem;
+      color: #465a74;
+      max-width: 740px;
+      margin: 0 0 26px;
+      line-height: 1.55;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin: 18px 0 24px;
+    }
+
+    .hero-stores {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .official-badge {
+      width: 140px;
+      height: 42px;
+      object-fit: fill;
+      display: block;
+      transition: transform .2s ease, filter .2s ease;
+    }
+
+    .official-badge:hover { transform: translateY(-2px); filter: drop-shadow(0 8px 12px rgba(19, 40, 76, .16)); }
+
+    .hero-store {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 7px 13px;
+      border: 1px solid rgba(13, 99, 245, 0.13);
+      border-radius: 12px;
+      background: #fff;
+      color: #13233e;
+      box-shadow: 0 8px 18px rgba(20, 38, 77, 0.06);
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    .hero-store:hover { transform: translateY(-2px); box-shadow: var(--soft-shadow); }
+    .hero-store .store-symbol { width: 22px; height: 22px; object-fit: contain; }
+    .hero-store small { display: block; color: #65738a; font-size: .62rem; line-height: 1; }
+    .hero-store strong { display: block; font-size: .82rem; line-height: 1.35; }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border-radius: 18px;
+      border: 1px solid transparent;
+      padding: 18px 26px;
+      font-weight: 800;
+      transition: 0.2s ease;
+      text-align: center;
+      min-height: 66px;
+    }
+
+    .button.primary {
+      background: linear-gradient(135deg, var(--primary), #1167ef);
+      color: #fff;
+      box-shadow: 0 15px 32px rgba(13, 99, 245, 0.24);
+      font-size: 1.06rem;
+      padding-left: 28px;
+      padding-right: 26px;
+    }
+
+    .button.primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 36px rgba(13, 99, 245, 0.32);
+    }
+
+    .button.secondary {
+      background: rgba(255,255,255,0.6);
+      border-color: rgba(13, 99, 245, 0.12);
+      color: var(--ink);
+      min-width: 300px;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.25);
+    }
+
+    .button.secondary:hover {
+      border-color: rgba(13, 99, 245, 0.3);
+      color: var(--primary);
+    }
+
+    .whatsapp-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .whatsapp-icon {
+      width: 22px;
+      height: 22px;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .service-callout {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #465a74;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .service-callout .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+      background: #24c78d;
+    }
+
+    .service-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-top: 32px;
+      margin-bottom: 28px;
+    }
+
+    .mini-service {
+      width: 118px;
+      min-height: 96px;
+      background: rgba(255,255,255,0.5);
+      border: 1px solid rgba(13, 99, 245, 0.08);
+      border-radius: 18px;
+      padding: 14px 12px 10px;
+      text-align: center;
+      box-shadow: 0 8px 18px rgba(20, 38, 77, 0.04);
+    }
+
+    .mini-service .icon-wrap {
+      width: 44px;
+      height: 44px;
+      margin: 0 auto 10px;
+      border-radius: 12px;
+      background: rgba(13, 99, 245, 0.08);
+      display: grid;
+      place-items: center;
+      color: var(--primary);
+      font-size: 1.3rem;
+      font-weight: 900;
+    }
+
+    .mini-service span {
+      display: block;
+      font-size: 0.82rem;
+      color: #37496a;
+      font-weight: 700;
+      line-height: 1.28;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 22px;
+    }
+
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255,255,255,0.72);
+      border: 1px solid rgba(13, 99, 245, 0.1);
+      border-radius: 999px;
+      padding: 12px 18px;
+      font-size: 0.96rem;
+      color: #1e2f4d;
+      font-weight: 800;
+    }
+
+    .badge-icon {
+      width: 24px;
+      height: 24px;
+      display: inline-grid;
+      place-items: center;
+      border-radius: 50%;
+      background: rgba(13, 99, 245, 0.08);
+      color: var(--primary);
+      font-size: 0.9rem;
+    }
+
+    .hero-visual {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 690px;
+    }
+
+    .hero-visual-card {
+      position: relative;
+      z-index: 1;
+      width: min(630px, 94%);
+      height: 690px;
+      overflow: hidden;
+      border-radius: 42px 42px 0 0;
+      background: #d8e9ff;
+      box-shadow: 0 26px 56px rgba(24, 58, 111, 0.18);
+    }
+
+    .hero-visual-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 62%, rgba(7, 55, 130, 0.12));
+      pointer-events: none;
+    }
+
+    .hero-visual-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .hero-orbit {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 1px solid rgba(13, 99, 245, 0.18);
+      width: 88%;
+      height: 88%;
+      margin: auto;
+      transform: rotate(-8deg);
+    }
+
+    .hero-orbit::before,
+    .hero-orbit::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid rgba(13, 99, 245, 0.18);
+    }
+
+    .hero-orbit::before {
+      inset: 10% 18% 10% 16%;
+    }
+
+    .hero-orbit::after {
+      inset: 18% 10% 18% 12%;
+    }
+
+    .hero-photo-wrap {
+      position: relative;
+      width: min(640px, 90%);
+      margin-right: 10px;
+      padding: 20px 0 0;
+    }
+
+    .hero-photo-wrap img {
+      width: 100%;
+      height: 680px;
+      object-fit: cover;
+      object-position: center top;
+      border-radius: 24px 24px 0 0;
+      display: block;
+      background: linear-gradient(180deg, #f3f6ff 0%, #dfeaf9 100%);
+      filter: drop-shadow(0 26px 35px rgba(27, 52, 92, 0.14));
+    }
+
+    .hero-photo-tag {
+      position: absolute;
+      right: 26px;
+      bottom: 28px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255,255,255,0.85);
+      border: 1px solid rgba(13, 99, 245, 0.14);
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-weight: 800;
+      color: var(--ink);
+      box-shadow: var(--soft-shadow);
+    }
+
+    .hero-photo-tag .stars {
+      color: #ffb21c;
+      letter-spacing: 0.12em;
+      font-size: 0.8rem;
+    }
+
+    .rating-badge {
+      position: absolute;
+      right: 0;
+      top: 30px;
+      background: rgba(255, 255, 255, 0.96);
+      border: 0;
+      box-shadow: var(--soft-shadow);
+      border-radius: 999px;
+      padding: 12px 18px;
+      font-weight: 800;
+      color: var(--ink);
+      min-width: 150px;
+      text-align: center;
+      font-size: 1.02rem;
+      z-index: 2;
+    }
+
+    .stars {
+      color: #ffb21c;
+      letter-spacing: 0.08em;
+      font-size: 0.9rem;
+    }
+
+    .section-head {
+      max-width: 760px;
+      text-align: center;
+      margin: 0 auto 42px;
+    }
+
+    .section-head .label {
+      color: var(--primary);
+      font-size: 0.8rem;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      display: inline-block;
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: clamp(2.1rem, 2.6vw, 3.3rem);
+      line-height: 1.1;
+      letter-spacing: -0.05em;
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1.03rem;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .service-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 8px 22px rgba(17, 42, 82, 0.04);
+      transition: 0.25s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-7px);
+      box-shadow: var(--shadow);
+      border-color: rgba(13, 99, 245, 0.22);
+    }
+
+    .service-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .service-card .content {
+      padding: 18px 18px 20px;
+    }
+
+    .service-card h3 {
+      margin: 0 0 8px;
+      font-size: 1.03rem;
+      letter-spacing: -0.03em;
+    }
+
+    .service-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.83rem;
+    }
+
+    .how-it-works {
+      background: var(--bg);
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .step-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 30px 24px;
+      box-shadow: 0 10px 26px rgba(19, 40, 76, 0.04);
+      transition: 0.2s ease;
+    }
+
+    .step-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow);
+    }
+
+    .step-number {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: #e9f1ff;
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      margin-bottom: 18px;
+    }
+
+    .step-card h3 {
+      margin: 0 0 10px;
+      font-size: 1.3rem;
+      letter-spacing: -0.03em;
+    }
+
+    .step-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    .why {
+      background: #fff;
+    }
+
+    .trust-text {
+      text-align: center;
+      margin: 0 0 28px;
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .feature-box {
+      background: linear-gradient(180deg, #ffffff 0%, #f9fbff 100%);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 22px 18px;
+      transition: 0.22s ease;
+    }
+
+    .feature-box:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow);
+      border-color: rgba(30, 119, 255, 0.28);
+    }
+
+    .feature-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: #eaf2ff;
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      font-size: 1.4rem;
+      font-weight: 900;
+      margin-bottom: 16px;
+    }
+
+    .feature-box h3 {
+      margin: 0 0 8px;
+      font-size: 1rem;
+      letter-spacing: -0.02em;
+    }
+
+    .feature-box p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    .reviews {
+      background: #fff;
+      overflow: hidden;
+    }
+
+    .reviews .section-head {
+      margin-bottom: 22px;
+    }
+
+    .review-score {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin: 0 0 46px;
+    }
+
+    .review-score strong {
+      font-size: clamp(3rem, 4vw, 4.3rem);
+      line-height: 1;
+      letter-spacing: -0.07em;
+      color: var(--primary);
+    }
+
+    .review-score-details { text-align: left; }
+    .review-score-details .stars { display: block; font-size: 1.2rem; }
+    .review-score-details span { display: block; color: var(--muted); font-size: 0.9rem; }
+
+    .review-viewport {
+      width: 100vw;
+      margin-left: calc(50% - 50vw);
+      overflow: hidden;
+    }
+
+    .review-row {
+      display: flex;
+      gap: 0;
+      width: max-content;
+      padding: 10px 0;
+      animation: review-marquee 38s linear infinite;
+    }
+
+    .review-viewport:hover .review-row { animation-play-state: paused; }
+
+    @keyframes review-marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    .review-card {
+      width: 370px;
+      min-height: 268px;
+      flex: 0 0 370px;
+      margin-right: 22px;
+      padding: 27px 28px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      box-shadow: 0 10px 28px rgba(17, 42, 82, 0.05);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .review-card .stars { margin-bottom: 16px; }
+    .review-card p { margin: 0 0 22px; color: #445372; font-size: 0.95rem; font-style: italic; line-height: 1.75; }
+    .review-card footer { margin-top: auto; }
+    .review-card .name { font-size: 0.98rem; }
+    .review-card .city::before { content: "⌖ "; color: var(--primary); }
+
+    @media (max-width: 760px) {
+      .review-score { margin-bottom: 28px; }
+      .review-row { overflow-x: auto; padding: 10px 0 18px; }
+      .review-card { width: min(82vw, 370px); min-height: 250px; scroll-snap-align: start; }
+    }
+
+    .testimonial {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 24px 20px;
+      box-shadow: 0 8px 26px rgba(17, 42, 82, 0.04);
+    }
+
+    .testimonial .stars {
+      font-size: 0.85rem;
+      margin: 0;
+      display: inline-block;
+    }
+
+    .testimonial p {
+      margin: 0 0 18px;
+      color: #445372;
+      font-size: 0.96rem;
+    }
+
+    .person {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .review-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .review-head .person { gap: 9px; }
+    .review-head .person img { width: 42px; height: 42px; }
+
+    .person img {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .avatar {
+      width: 44px;
+      height: 44px;
+      flex: 0 0 44px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: #e7f0ff;
+      color: var(--primary);
+      font-size: .85rem;
+      font-weight: 900;
+    }
+
+    .name {
+      font-weight: 800;
+      display: block;
+      font-size: 0.95rem;
+    }
+
+    .city {
+      color: #7d8da7;
+      font-size: 0.77rem;
+    }
+
+    .faq {
+      background: #fff;
+    }
+
+    .faq-wrap {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    details {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 0 18px;
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+
+    details[open] {
+      border-color: rgba(13, 99, 245, 0.28);
+      box-shadow: 0 10px 28px rgba(25, 55, 101, 0.06);
+    }
+
+    summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 20px 0;
+      font-weight: 800;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    summary::-webkit-details-marker { display: none; }
+    summary::after {
+      content: "+";
+      color: var(--primary);
+      font-size: 1.5rem;
+      font-weight: 700;
+    }
+
+    details[open] summary::after {
+      content: "−";
+    }
+
+    .faq-answer {
+      color: var(--muted);
+      padding: 0 0 20px;
+      font-size: 0.96rem;
+    }
+
+    .download {
+      background: linear-gradient(135deg, #0b5ee9 0%, #1a73f5 100%);
+      color: #fff;
+      text-align: center;
+      padding: 90px 0;
+    }
+
+    .download .label {
+      color: rgba(224, 235, 255, 0.9);
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .download h2 {
+      font-size: clamp(2.2rem, 3.6vw, 4rem);
+      color: #fff;
+      letter-spacing: -0.06em;
+      margin: 0 0 12px;
+    }
+
+    .download p {
+      max-width: 760px;
+      margin: 0 auto 22px;
+      color: rgba(232, 239, 255, 0.95);
+      font-size: 1.08rem;
+    }
+
+    .download-rating {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 18px 0 26px;
+      font-size: 1.2rem;
+      font-weight: 900;
+    }
+
+    .download-rating .stars {
+      font-size: 1.2rem;
+      letter-spacing: 0.12em;
+    }
+
+    .store-links {
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .store-badge {
+      display: inline-flex;
+      align-items: center;
+      background: transparent;
+      border: 0;
+      padding: 0;
+      transition: 0.2s ease;
+      justify-content: center;
+    }
+
+    .store-badge:hover {
+      transform: translateY(-3px);
+      box-shadow: none;
+    }
+
+    .download .official-badge { width: 160px; height: 48px; }
+
+    .store-badge .mark {
+      width: 28px;
+      height: 28px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 1.2rem;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.12);
+    }
+
+    .store-badge .mark img { width: 26px; height: 26px; display: block; object-fit: contain; }
+
+    .store-badge small {
+      display: block;
+      font-size: 0.7rem;
+      opacity: 0.8;
+    }
+
+    .store-badge strong {
+      display: block;
+      font-size: 1.05rem;
+    }
+
+    .footer {
+      background: #0b1425;
+      color: #dfe8f5;
+      padding: 56px 0 20px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 34px;
+    }
+
+    .footer .brand {
+      color: #fff;
+    }
+
+    .footer p,
+    .footer a {
+      color: #a9b8d2;
+      font-size: 0.92rem;
+    }
+
+    .footer h4 {
+      margin: 0 0 14px;
+      color: #fff;
+      font-size: 1rem;
+    }
+
+    .footer a {
+      display: block;
+      margin-bottom: 9px;
+    }
+
+    .footer a:hover {
+      color: #fff;
+    }
+
+    .contact-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #dfe8f5;
+      margin-bottom: 8px;
+      font-size: 0.92rem;
+    }
+
+    .contact-row .whatsapp-icon {
+      width: 18px;
+      height: 18px;
+    }
+
+    .footer-bottom {
+      margin-top: 36px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(198, 210, 229, 0.15);
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      color: #a0afc7;
+      font-size: 0.8rem;
+    }
+
+    @media (max-width: 1040px) {
+      .services-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .features-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero-visual-card img { height: 560px; }
+    }
+
+    @media (max-width: 760px) {
+      .nav-links { display: none; }
+      .nav { min-height: 68px; }
+      .steps-grid, .testimonial-grid, .services-grid, .features-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .hero { padding-top: 26px; }
+      .hero-visual-card img { height: 440px; }
+      .hero-visual-card { height: 440px; }
+      .button { width: 100%; }
+      .hero-actions { flex-direction: column; }
+      .service-callout { display: inline-flex; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container nav">
+      <a href="#home" class="brand">Hi<span>Lynq</span></a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#services">Services</a>
+        <a href="#how">How It Works</a>
+        <a href="#why">Why HiLynq</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#faq">FAQ</a>
+        <a href="https://wa.me/919711166316" target="_blank" rel="noopener" class="nav-cta">Book an Assistant</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow"><span class="dot"></span> Trusted • Verified • On-Demand</div>
+          <h1>Personal help in <span>10 minutes</span></h1>
+          <p class="lead">HiLynq helps you with hospital assistance, railway and airport help, government documentation, errand support, and more—so you can focus on what matters most.</p>
+
+          <div class="hero-actions">
+            <a href="https://wa.me/919711166316" target="_blank" rel="noopener" class="button primary">Book on WhatsApp</a>
+            <a href="https://wa.me/919711166316" target="_blank" rel="noopener" class="button secondary">
+              <span class="whatsapp-inline">
+                <svg class="whatsapp-icon" viewBox="0 0 32 32" aria-hidden="true">
+                  <circle cx="16" cy="16" r="15" fill="#25D366"/>
+                  <path fill="#fff" d="M23.2 8.8A10.1 10.1 0 0 0 7.4 21.1L6 26l5-1.3a10.1 10.1 0 0 0 12.2-15.9Zm-7.1 14.8c-1.6 0-3.2-.4-4.6-1.2l-.3-.2-3 .8.8-2.9-.2-.3a8.4 8.4 0 1 1 7.3 3.8Zm4.6-6.3c-.2-.1-1.3-.6-1.5-.7-.2-.1-.4-.1-.5.1-.2.2-.5.7-.7.9-.1.2-.3.2-.5.1-1.4-.7-2.4-1.3-3.4-2.9-.2-.3.2-.3.6-1 .1-.2.1-.3 0-.5l-.7-1.7c-.2-.4-.4-.4-.5-.4h-.5c-.2 0-.5.1-.7.3-.3.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.8 2.8 4.4 3.9 1.7.7 2 .6 2.3.6.3 0 1.3-.5 1.5-1 .2-.5.2-.9.1-1-.1-.1-.3-.2-.5-.3Z"/>
+                </svg>
+                WhatsApp Us Directly
+              </span>
+            </a>
+          </div>
+
+          <div class="hero-badges">
+            <span class="badge-pill"><span class="badge-icon">✓</span> Background Verified</span>
+            <span class="badge-pill"><span class="badge-icon">⚡</span> Arrives in 10 Min</span>
+            <span class="badge-pill"><span class="badge-icon">★</span> 4.9 ★ on App</span>
+          </div>
+
+          <div class="service-callout" style="margin-top:18px;">
+            <span><span class="dot"></span> Available in Delhi · Noida · Gurugram</span>
+          </div>
+
+          <div class="hero-stores" aria-label="Download HiLynq app">
+            <a href="https://play.google.com/store" target="_blank" rel="noopener" aria-label="Get HiLynq on Google Play"><img class="official-badge" src="assets/google-play-badge.png" alt="Get it on Google Play"></a>
+            <a href="https://www.apple.com/app-store/" target="_blank" rel="noopener" aria-label="Download HiLynq on the App Store"><img class="official-badge" src="assets/app-store-badge.png" alt="Download on the App Store"></a>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-visual-card">
+            <img src="assets/hilynq-hero-assistant.png" alt="HiLynq assistant welcoming visitors" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" class="section services">
+      <div class="container">
+        <div class="section-head">
+          <span class="label">One assistant. Many needs.</span>
+          <h2>Services designed around real life</h2>
+          <p>From hospital appointments to travel support, government paperwork, and daily errands, HiLynq is built for convenience and reliability.</p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card">
+            <img src="assets/hospital-assistance.jpg" alt="Young man explaining medical reports to a grandmother in a hospital" />
+            <div class="content">
+              <h3>Hospital Assistance</h3>
+              <p>Guidance with appointments, reports, paperwork, and support during hospital visits.</p>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <img src="assets/railway-assistance.jpg" alt="Assistant carrying another passenger's luggage at a railway station" />
+            <div class="content">
+              <h3>Railway Assistance</h3>
+              <p>Help with luggage handling, ticket support, route guidance, and station navigation.</p>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <img src="assets/airport-assistance.jpg" alt="Assistant explaining passports and flight documents at an airport" />
+            <div class="content">
+              <h3>Airport Assistance</h3>
+              <p>Support with passports, baggage, check-in steps, and travel document verification.</p>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <img src="assets/govt-documentation.jpg" alt="Human assistant helping with business documentation in a government office" />
+            <div class="content">
+              <h3>Govt. Documentation</h3>
+              <p>Assistance for forms, office visits, document preparation, and administrative tasks.</p>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <img src="assets/errands-groceries.jpg" alt="Assistant carrying groceries as an errand service" />
+            <div class="content">
+              <h3>Errands &amp; More</h3>
+              <p>Grocery pick-ups, deliveries, and quick last-mile support for your home or office.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="how" class="section how-it-works">
+      <div class="container">
+        <div class="section-head">
+          <span class="label">Simple from start to finish</span>
+          <h2>How it works</h2>
+          <p>Book a verified expert in just a few easy steps.</p>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card">
+            <div class="step-number">01</div>
+            <h3>Choose Your Service</h3>
+            <p>Open the app, select your service and book instantly.</p>
+          </article>
+
+          <article class="step-card">
+            <div class="step-number">02</div>
+            <h3>Set Time &amp; Duration</h3>
+            <p>Pick your time slot. One expert handles multiple tasks, so your day stays on track.</p>
+          </article>
+
+          <article class="step-card">
+            <div class="step-number">03</div>
+            <h3>Expert at Your Door</h3>
+            <p>Verified expert arrives in 10 minutes. Share OTP to begin.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="why" class="section why">
+      <div class="container">
+        <div class="section-head">
+          <span class="label">Peace of mind, built in</span>
+          <h2>Why Choose HiLynq?</h2>
+        </div>
+
+        <div class="trust-text">Trusted by 10 Lakh+ Families Across India</div>
+
+        <div class="features-grid">
+          <article class="feature-box">
+            <div class="feature-icon">✓</div>
+            <h3>Background Verified &amp; Trusted</h3>
+            <p>Aadhaar &amp; PAN verified. Every expert goes through a multi-step verification process before joining.</p>
+          </article>
+
+          <article class="feature-box">
+            <div class="feature-icon">⏱</div>
+            <h3>10-Minute Arrival</h3>
+            <p>Your expert arrives at your doorstep in 10 minutes. No waiting, no last-minute cancellations.</p>
+          </article>
+
+          <article class="feature-box">
+            <div class="feature-icon">★</div>
+            <h3>4.9 Average Rating</h3>
+            <p>Rated 4.9/5 across 80,000+ verified customer reviews pan India.</p>
+          </article>
+
+          <article class="feature-box">
+            <div class="feature-icon">◎</div>
+            <h3>Real-time Tracking + SOS</h3>
+            <p>Track expert live on app. SOS safety button always available.</p>
+          </article>
+
+          <article class="feature-box">
+            <div class="feature-icon">▣</div>
+            <h3>No Hidden Charges</h3>
+            <p>Transparent pricing with no surprises. Pay only for what you book.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="reviews" class="section reviews">
+      <div class="container">
+        <div class="section-head">
+          <span class="label">Customer Reviews</span>
+          <h2>Hear From Our Customers</h2>
+        </div>
+
+        <div class="review-score" aria-label="4.9 out of 5 from 85,000 ratings">
+          <strong>4.9</strong>
+          <div class="review-score-details">
+            <span class="stars">★★★★★</span>
+            <span>85,000 Ratings Combined</span>
+          </div>
+        </div>
+
+        <div class="review-viewport">
+          <div class="review-row">
+            <article class="review-card">
+              <div class="stars">★★★★★</div>
+              <p>“The hospital assistance was excellent. The assistant guided us through the process and saved time during a stressful day.”</p>
+              <footer><span class="name">Ritika S.</span><span class="city">Delhi</span></footer>
+            </article>
+            <article class="review-card">
+              <div class="stars">★★★★★</div>
+              <p>“Helped us at the railway station with luggage and station guidance. Quick, polite and very helpful.”</p>
+              <footer><span class="name">Ankit M.</span><span class="city">Noida</span></footer>
+            </article>
+            <article class="review-card">
+              <div class="stars">★★★★★</div>
+              <p>“We used HiLynq for airport support and document handling. The service was reassuring and smooth all the way.”</p>
+              <footer><span class="name">Neha P.</span><span class="city">Gurugram</span></footer>
+            </article>
+            <article class="review-card">
+              <div class="stars">★★★★★</div>
+              <p>“The government documentation support made a complicated office visit feel simple and well organised.”</p>
+              <footer><span class="name">Meera T.</span><span class="city">Delhi</span></footer>
+            </article>
+            <article class="review-card">
+              <div class="stars">★★★★★</div>
+              <p>“The errand service was a genuine lifesaver. Everything was collected and delivered exactly when I needed it.”</p>
+              <footer><span class="name">Sonal K.</span><span class="city">Gurugram</span></footer>
+            </article>
+            <article class="review-card">
+              <div class="stars">★★★★★</div>
+              <p>“My mother felt comfortable and supported throughout her airport journey. The entire experience was very smooth.”</p>
+              <footer><span class="name">Pooja R.</span><span class="city">Noida</span></footer>
+            </article>
+            <article class="review-card">
+              <div class="stars">★★★★★</div>
+              <p>“Professional, punctual and easy to coordinate with. HiLynq made a busy day much less stressful.”</p>
+              <footer><span class="name">Vikram J.</span><span class="city">Delhi</span></footer>
+            </article>
+            <article class="review-card">
+              <div class="stars">★★★★★</div>
+              <p>“Clear guidance, kind support and no last-minute confusion. I would absolutely recommend the service.”</p>
+              <footer><span class="name">Farah A.</span><span class="city">Gurugram</span></footer>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="section faq">
+      <div class="container">
+        <div class="section-head">
+          <span class="label">Need to know more?</span>
+          <h2>Frequently Asked Questions</h2>
+          <p>Everything you need to know about HiLynq assistant services.</p>
+        </div>
+
+        <div class="faq-wrap">
+          <details open>
+            <summary>What is HiLynq?</summary>
+            <div class="faq-answer">HiLynq is an on-demand personal assistant service designed to help with hospital visits, airport and railway assistance, government documentation, errands and everyday tasks.</div>
+          </details>
+
+          <details>
+            <summary>Where is HiLynq available?</summary>
+            <div class="faq-answer">HiLynq is currently available in Delhi, Noida and Gurugram.</div>
+          </details>
+
+          <details>
+            <summary>How quickly can I get an assistant?</summary>
+            <div class="faq-answer">The service is designed for fast response and aims for expert arrival within 10 minutes for eligible bookings.</div>
+          </details>
+
+          <details>
+            <summary>Are HiLynq assistants verified?</summary>
+            <div class="faq-answer">Yes. HiLynq highlights a multi-step verification process including Aadhaar and PAN checks for trusted experts.</div>
+          </details>
+
+          <details>
+            <summary>How do I book an assistant?</summary>
+            <div class="faq-answer">You can book directly through the app or contact HiLynq on WhatsApp at +91 97111 66316.</div>
+          </details>
+
+          <details>
+            <summary>Are there hidden charges?</summary>
+            <div class="faq-answer">HiLynq promotes transparent pricing with no hidden charges. You pay only for the service you book.</div>
+          </details>
+
+          <details>
+            <summary>Is live tracking available?</summary>
+            <div class="faq-answer">Yes. The service experience includes live tracking and an SOS safety feature for added peace of mind.</div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="download">
+      <div class="container">
+        <div class="label">India's First</div>
+        <h2>Quick Service App</h2>
+        <p>On-demand personal assistant services to empower urban households.</p>
+
+        <div class="download-rating">
+          <span class="stars">★★★★★</span>
+          <span>4.9</span>
+          <span style="opacity: 0.9; font-size: 0.9rem; font-weight: 700;">· 85,000 Ratings</span>
+        </div>
+
+        <div class="store-links">
+          <a class="store-badge" href="https://play.google.com/store" target="_blank" rel="noopener" aria-label="Get it on Google Play">
+            <img class="official-badge" src="assets/google-play-badge.png" alt="Get it on Google Play">
+          </a>
+
+          <a class="store-badge" href="https://www.apple.com/app-store/" target="_blank" rel="noopener" aria-label="Download on the App Store">
+            <img class="official-badge" src="assets/app-store-badge.png" alt="Download on the App Store">
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="#home" class="brand">Hi<span>Lynq</span></a>
+          <p>Trusted, verified, on-demand personal assistant services for hospital visits, travel assistance, documentation, errands and everyday task support.</p>
+          <p><strong>Available in:</strong> Delhi · Noida · Gurugram</p>
+        </div>
+
+        <div>
+          <h4>Company</h4>
+          <a href="#home">About Us</a>
+          <a href="#faq">FAQ</a>
+          <a href="#reviews">Reviews</a>
+          <a href="#services">Services</a>
+        </div>
+
+        <div>
+          <h4>Contact Us</h4>
+          <div class="contact-row">
+            <svg class="whatsapp-icon" viewBox="0 0 32 32" aria-hidden="true">
+              <circle cx="16" cy="16" r="15" fill="#25D366"/>
+              <path fill="#fff" d="M23.2 8.8A10.1 10.1 0 0 0 7.4 21.1L6 26l5-1.3a10.1 10.1 0 0 0 12.2-15.9Zm-7.1 14.8c-1.6 0-3.2-.4-4.6-1.2l-.3-.2-3 .8.8-2.9-.2-.3a8.4 8.4 0 1 1 7.3 3.8Zm4.6-6.3c-.2-.1-1.3-.6-1.5-.7-.2-.1-.4-.1-.5.1-.2.2-.5.7-.7.9-.1.2-.3.2-.5.1-1.4-.7-2.4-1.3-3.4-2.9-.2-.3.2-.3.6-1 .1-.2.1-.3 0-.5l-.7-1.7c-.2-.4-.4-.4-.5-.4h-.5c-.2 0-.5.1-.7.3-.3.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.8 2.8 4.4 3.9 1.7.7 2 .6 2.3.6.3 0 1.3-.5 1.5-1 .2-.5.2-.9.1-1-.1-.1-.3-.2-.5-.3Z"/>
+            </svg>
+            +91 97111 66316
+          </div>
+          <div class="contact-row">✉ support@hilynq.com</div>
+          <div class="contact-row">● Clayworks 5B, Pune, Maharashtra — 67888</div>
+          <a href="https://wa.me/919711166316" target="_blank" rel="noopener">WhatsApp Us →</a>
+        </div>
+
+        <div>
+          <h4>Service Areas</h4>
+          <a href="#services">Delhi</a>
+          <a href="#services">Noida</a>
+          <a href="#services">Gurugram</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 HiLynq. All rights reserved.</span>
+        <span>Built for better everyday assistance.</span>
+      </div>
+    </div>
+  </footer>
+  <script>
+    const reviewRow = document.querySelector('.review-row');
+    if (reviewRow) {
+      const reviewCopies = [...reviewRow.children].map((card) => {
+        const copy = card.cloneNode(true);
+        copy.setAttribute('aria-hidden', 'true');
+        return copy;
+      });
+      reviewRow.append(...reviewCopies);
+    }
+  </script>
+</body>
+</html>
